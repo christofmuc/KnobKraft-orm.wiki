@@ -9,7 +9,7 @@ This Wiki serves as the knowledge database for further development of the KnobKr
 Main sections:
 
 * [[Device index|Device specific pages]]
-* General Sysex and MIDI information
+* [[General Sysex Info|General Sysex and MIDI information]]
 * ...
 
 P.S. This page must be called Home.
