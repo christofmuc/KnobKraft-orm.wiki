@@ -8,7 +8,7 @@ This Wiki serves as the knowledge database for further development of the KnobKr
 
 Main sections:
 
-* Device specific pages
+* [[Device specific pages|Device index]]
 * General Sysex and MIDI information
 * ...
 
