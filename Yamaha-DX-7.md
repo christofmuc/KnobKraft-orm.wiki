@@ -14,5 +14,8 @@ https://homepages.abdn.ac.uk/d.j.benson/pages/html/dx7.html
 Patch collection (huge):
 http://bobbyblues.recup.ch/yamaha_dx7/dx7_patches.html
 
+More patches:
+https://patches.fm/#/
+
 This is fun for other reasons:
 https://www.thisdx7cartdoesnotexist.com/
