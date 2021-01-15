@@ -4,7 +4,7 @@ This seems to be the authoritative source on the sysex format:
 https://github.com/asb2m10/dexed/blob/master/Documentation/sysex-format.txt
 
 Great site:
-dxsysex.com/
+http://dxsysex.com/
 
 With mailing list:
 https://homepages.abdn.ac.uk/d.j.benson/pages/html/dx7.html
