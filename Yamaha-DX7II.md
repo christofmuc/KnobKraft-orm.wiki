@@ -1,0 +1,1 @@
+Collected on the [[Yamaha DX7]] page.
