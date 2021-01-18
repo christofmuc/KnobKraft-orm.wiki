@@ -17,3 +17,11 @@ _*  HERE means that the incoming SysEx Program or Mix will overwrite the Program
 _*  ORIGIN means that the incoming SysEx Program or Mix will be written to wherever it originally came from. If it came from a Card bank and a card is present, it will write to the Card. Writing directly to a Preset bank from a Sys Ex file is not allowed._
 
 _*  CARD allows you to select a card bank where the Program or Mix should go_
+
+
+# Other Internet Links for the Andromeda:
+1. Electro Music Forum https://electro-music.com/forum/index.php?f=90&sid=05034f71ed603d7750239af136b5a296  
+2. Facebook Group https://www.facebook.com/groups/1595265300720070
+3. A Service Center in Germany which does magic for the Andromeda: https://servicecenter-siedler.de/en/
+4. Original Alesis Andromeda site https://www.alesis.com/products/view/a6-andromeda
+5. THE resource for ages w re to patches, info etc, you have to read the FAQs https://www.wohmart.com/a6/ 
