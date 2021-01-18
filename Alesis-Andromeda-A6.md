@@ -1,7 +1,7 @@
 # Edit Buffer 
 1. Because of a couple of quirks in the A6's sysex implementation, you currently cannot SEND an edit buffer FROM knobkraft TO the A6, but you can receive them, which is great when you manually do something on the A6 and just wanna store that for later. 
 
-2. Because the A6 has no receive edit buffer (it does, but it doesn't work), the workaround is to send new patches from knobkraft to the A6 to the User Bank, Program 127 (but for that you need to select that beforehand, see tect from manual down below!) and then knobkraft does a program change to that program.
+2. Because the A6 has no receive edit buffer (it does, but it doesn't work), the workaround is to send new patches from knobkraft to the A6 to the User Bank, Program 127 (but for that you need to select that beforehand, see text from manual down below!) and then knobkraft does a program change to that program.
 
 Be careful how your A6 is set up so to not overwrite something you don't want overwritten, it can receive programs/patches in multiple different places. 
 
