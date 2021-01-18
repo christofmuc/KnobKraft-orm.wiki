@@ -25,3 +25,4 @@ _*  CARD allows you to select a card bank where the Program or Mix should go_
 3. A Service Center in Germany which does magic for the Andromeda: https://servicecenter-siedler.de/en/
 4. Original Alesis Andromeda site https://www.alesis.com/products/view/a6-andromeda
 5. THE resource for ages w re to patches, info etc, you have to read the FAQs https://www.wohmart.com/a6/ 
+6. VST Editor/Control Plug-in for the A6 (paid) https://analogdessert.com/downloads/alesis-andromeda-a6-vst-editor/
