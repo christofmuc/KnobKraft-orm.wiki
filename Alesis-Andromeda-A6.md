@@ -1,7 +1,9 @@
 # Edit Buffer 
-1. Because of a couple of quirks in the A6's sysex implementation, you currently cannot SEND an edit buffer FROM knobkraft TO the A6, but you can receive them, which is great when you manually do something on the A6 and just wanna store that for later. 
+1. Because of a couple of quirks in the A6's sysex implementation, you currently cannot SEND an edit buffer **FROM** knobkraft **TO** the A6, but you can receive them, which is great when you manually do something on the A6 and just wanna store that for later. 
 
 2. Because the A6 has no receive edit buffer (it does, but it doesn't work), the workaround is to send new patches from knobkraft to the A6 to the User Bank, Program 127 (but for that you need to select that beforehand, see text from manual down below!) and then knobkraft does a program change to that program.
+
+3. The logic for the edit buffer and ROM presets is a bit weird (imho). When you edit a ROM PRESET (but cannot save it, because ROM preset), sending that (supposedly) changed preset via "sysex send" from the A6 panel does NOT send the changed one (in the edit buffer), but the ORIGINAL. Requesting via sysex from KnobKraft with "Receive edit buffer from synth", does indeed receive the CHANGED preset. This is a great way of trying out ROM patches and editing them, for example all the presets which have the Effects on (I usually turn them off) or with a way too high VCO level (sum of all VCOs need to be below 30 for the A6 to sound good/organic/not plasticky).
 
 Be careful how your A6 is set up so to not overwrite something you don't want overwritten, it can receive programs/patches in multiple different places. 
 
