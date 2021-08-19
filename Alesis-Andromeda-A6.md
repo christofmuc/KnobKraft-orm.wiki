@@ -3,9 +3,11 @@
 
 2. Because the A6 has no receive edit buffer (it does, but it doesn't work), the workaround is to send new patches from knobkraft to the A6 to the User Bank, Program 127 (but for that you need to select that beforehand, see text from manual down below!) and then knobkraft does a program change to that program.
 
-3. The logic for the edit buffer and ROM presets is a bit weird (imho). When you edit a ROM PRESET (but cannot save it, because ROM preset), sending that (supposedly) changed preset via "sysex send" from the A6 panel does NOT send the changed one (in the edit buffer), but the ORIGINAL. Requesting via sysex from KnobKraft with "Receive edit buffer from synth", does indeed receive the CHANGED preset. This is a great way of trying out ROM patches and editing them, for example all the presets which have the Effects on (I usually turn them off) or with a way too high VCO level (sum of all VCOs need to be below 30 for the A6 to sound good/organic/not plasticky).
+3. The logic for the edit buffer and ROM presets is a bit weird (imho). When you edit a ROM PRESET (but cannot save it, because it's a ROM preset), trying to send that (supposedly) changed preset via "sysex send" **from** the A6 panel does NOT send the changed one (in the edit buffer), but the ORIGINAL. 
 
-Be careful how your A6 is set up so to not overwrite something you don't want overwritten, it can receive programs/patches in multiple different places. 
+4. **Requesting** the patch/preset content from the edit buffer via sysex **from** KnobKraft with "Receive edit buffer from synth", does indeed receive the CHANGED preset. This is a great way of trying out ROM patches and editing them, for example all the presets which have the Effects on (I usually turn them off) or with a way too high VCO level (sum of all VCOs need to be below 30 for the A6 to sound good/organic/not plasticky). You can even change the name of the ROM preset on the Andromeda and when you request it from Knobkraft, it will have the changed name, even though you didn't store it.
+
+Be careful how your A6 is set up, so to not overwrite something you don't want overwritten, it can receive programs/patches in multiple different places. Best to first GET all presets from the A6 to Knobkraft, just in case. 
 
 From the A6 manual:
 
