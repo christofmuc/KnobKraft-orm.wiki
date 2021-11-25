@@ -5,7 +5,7 @@
 
 ## Notes
 
-This adaptation should also work with the Ensoniq SQ-80, which uses the same sysex codes and the same program and bank structure as those of the ESQ-1.
+This adaptation should also work with the Ensoniq SQ-80, which shares sysex codes and program and bank structure with the ESQ-1.
 
 ## Issues
 
