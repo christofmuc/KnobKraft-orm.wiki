@@ -5,7 +5,7 @@
 
 ## Notes
 
-This adaptation should work with the Ensoniq SQ-80, which uses the sysex codes and the same program and bank structure as those of the ESQ-1.
+This adaptation should work with the Ensoniq SQ-80, which uses the same sysex codes and the same program and bank structure as those of the ESQ-1.
 
 ## Issues
 
@@ -15,4 +15,5 @@ This adaptation should work with the Ensoniq SQ-80, which uses the sysex codes a
 ## References
 
 [ESQ-1 Musician's Manual](http://www.buchty.net/ensoniq/files/manuals/ESQ1-MANUAL_TOTAL.pdf)
+
 [SQ-80 Musician's Manual](http://www.buchty.net/ensoniq/files/manuals/ESQm.pdf)
