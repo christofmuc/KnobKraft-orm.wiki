@@ -9,10 +9,16 @@ This adaptation should also work with the Ensoniq ESQ-M and Ensoniq SQ-80, which
 
 Work started on 24 November 2021.
 
+## Status
+
+* Reads and write programs
+* Reads bank
+* Extracts names
+
 ## Issues
 
-1. Bank import is not implemented.
-1. Multiple sequential program import is resulting in missed, duplicated and corrupted programs.
+1. Still puzzling over fingerprinting
+1. Messed up channel identification due to ESQ-1 thinking 0 is 1 (a deeply philosophical mistake).
 
 ## References
 
