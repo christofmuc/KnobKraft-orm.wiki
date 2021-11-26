@@ -13,13 +13,14 @@ Work started on 24 November 2021.
 
 * Reads/writes programs from/to ESQ-1
 * Reads bank from ESQ-1
+* Imports from computer
 * Displays names extracted from programs
 
 ## Issues
 
-1. Cannot slow down auto-detect. Synth responds in 56 milliseconds, but by then the software has already decided there is no synth.
+1. Cannot slow down auto-detect. Synth responds in ~56 milliseconds, but by then the software has already reported no synth found.
 1. Still puzzling over fingerprinting implementation.
-1. Possibly messed up channel identification due to ESQ-1 thinking 0 is 1?
+1. Only works on channel 1.
 
 ## References
 
