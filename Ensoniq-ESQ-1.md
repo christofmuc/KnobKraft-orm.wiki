@@ -5,7 +5,7 @@
 
 ## Notes
 
-This adaptation should also work with the Ensoniq SQ-80, which shares sysex codes and program and bank structure with the ESQ-1.
+This adaptation should also work with the Ensoniq ESQ-M and Ensoniq SQ-80, which share sysex codes and program and bank structure with the ESQ-1.
 
 Work started on 24 November 2021.
 
