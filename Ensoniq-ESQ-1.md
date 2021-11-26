@@ -12,7 +12,7 @@ Work started on 24 November 2021.
 ## Issues
 
 1. Bank import is not implemented.
-1. Multiple sequential progam import is resulting in missed, duplicated and corrupted programs.
+1. Multiple sequential program import is resulting in missed, duplicated and corrupted programs.
 
 ## References
 
