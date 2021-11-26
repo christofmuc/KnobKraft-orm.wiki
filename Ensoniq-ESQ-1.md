@@ -21,6 +21,7 @@ Work started on 24 November 2021.
 1. Cannot slow down auto-detect. Synth responds in ~56 milliseconds, but by then the software has already reported no synth found.
 1. Still puzzling over fingerprinting implementation.
 1. Only works on channel 1.
+1. Program import often just does nothing. If this is due to duplication a log message would help and explain.
 
 ## References
 
