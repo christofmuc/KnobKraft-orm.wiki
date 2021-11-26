@@ -11,13 +11,13 @@ Work started on 24 November 2021.
 
 ## Status
 
-* Reads and write programs
-* Reads bank
-* Extracts names
+* Reads/writes programs from/to ESQ-1
+* Reads bank from ESQ-1
+* Displays names extracted from programs
 
 ## Issues
 
-1. Still puzzling over fingerprinting
+1. Still puzzling over fingerprinting.
 1. Messed up channel identification due to ESQ-1 thinking 0 is 1 (a deeply philosophical mistake).
 
 ## References
