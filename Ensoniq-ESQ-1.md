@@ -18,7 +18,7 @@ Work started on 24 November 2021.
 
 [ESQ-1 Musician's Manual](http://www.buchty.net/ensoniq/files/manuals/ESQ1-MANUAL_TOTAL.pdf)
 
-[ESQ-1 Software Version 3Update](http://www.buchty.net/ensoniq/files/manuals/os3u.pdf)
+[ESQ-1 Software Version 3 Update](http://www.buchty.net/ensoniq/files/manuals/os3u.pdf)
 
 [ESQ-M Musician's Manual](http://www.buchty.net/ensoniq/files/manuals/ESQm.pdf)
 
