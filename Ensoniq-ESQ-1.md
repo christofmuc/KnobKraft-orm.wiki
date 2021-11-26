@@ -17,8 +17,9 @@ Work started on 24 November 2021.
 
 ## Issues
 
-1. Still puzzling over fingerprinting.
-1. Messed up channel identification due to ESQ-1 thinking 0 is 1 (a deeply philosophical mistake).
+1. Cannot slow down auto-detect. Synth responds in 56 milliseconds, but by then the software has already decided there is no synth.
+1. Still puzzling over fingerprinting implementation.
+1. Possibly messed up channel identification due to ESQ-1 thinking 0 is 1?
 
 ## References
 
