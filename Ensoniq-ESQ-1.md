@@ -15,13 +15,22 @@ Work started on 24 November 2021.
 * Reads bank from ESQ-1
 * Imports from computer
 * Displays names extracted from programs
+* Adopts new name if a duplicate program is loaded 
+
+## Not implemented
+
+* Saving edited names to the ESQ-1
 
 ## Issues
 
 1. Cannot slow down auto-detect. Synth responds in ~56 milliseconds, but by then the software has already reported no synth found.
-1. Still puzzling over fingerprinting implementation.
 1. Only works on channel 1.
 1. Program import often just does nothing. If this is due to duplication a log message would help and explain.
+
+## Limitations
+
+* ESQ-1: writing to a specific memory location is not permitted.
+* ESQ-1: writing to or reading from cartridge banks is not permitted.
 
 ## References
 
