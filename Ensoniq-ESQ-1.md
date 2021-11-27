@@ -77,6 +77,7 @@ def generalMessageDelay():
 def deviceDetectWaitMilliseconds():
     return 200
 
+
 def createDeviceDetectMessage(channel):
     # See ESQ-1 Software Version 3 Update p 7 for Device Inquiry Request (note error regarding last byte):
     # byte 1: f0 System Exclusive status byte
