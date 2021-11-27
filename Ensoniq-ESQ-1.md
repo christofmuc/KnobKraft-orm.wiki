@@ -47,7 +47,7 @@ Work started on 24 November 2021.
 <pre><code>
 #
 #   Copyright (c) 2020 Christof Ruch. All rights reserved.
-#   Ensoniq ESQ-1 version 0.8 adaptation by Mark Peters, 2021.
+#   Ensoniq ESQ-1 version 0.85 adaptation by Mark Peters, 2021.
 #   Dual licensed: Distributed under Affero GPL license by default, an MIT license is available for purchase
 #
 #   To do:
