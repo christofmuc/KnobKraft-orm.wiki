@@ -95,7 +95,7 @@ def needsChannelSpecificDetection():
 
 
 def channelIfValidDeviceResponse(message):
-    # See ESQ-1 Software Version 3 Update p 7 (note error regarding last byte),
+    # See ESQ-1 Software Version 3 Update p 7 (note errors regarding last three bytes),
     # ESQ-M Musician's Manual p 111 and SQ-80 Musician's Manual p 196 for their Device ID Messages:
     if (len(message) > 15
         and message[0] == 0b11110000  # f0 Sysex
@@ -109,8 +109,8 @@ def channelIfValidDeviceResponse(message):
 ##        and message[9] == 0b00000000  # 00 ESQ-1 Family Member code (msb)  
 ##        and message[10] == 0b00000000  # 00 Software revision information
 ##        and message[11] == 0b00000000  # 00 - unused - 
-##        and message[12] == 0b00000110  # 32 Major Version number (integer portion)
-##        and message[13] == 0b00000110  # 03 Minor Version number (decimal fraction)
+##        and message[12] == 0b00000110  # 32 Minor Version number (decimal fraction)
+##        and message[13] == 0b00000110  # 03 Major Version number (integer portion)
 ##        and message[14] == 0b11110111  # f7 End of Exclusive
         return message[2] # 00-0f Base MIDI Channel
     return -1
