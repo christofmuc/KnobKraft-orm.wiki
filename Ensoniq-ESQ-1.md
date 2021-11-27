@@ -8,6 +8,7 @@
 This adaptation should also work with the Ensoniq ESQ-M and Ensoniq SQ-80, which share sysex codes and program and bank structure with the ESQ-1.
 
 Work started on 24 November 2021.
+0.85 version uploaded 27 November 2021.
 
 ## Status
 
@@ -25,7 +26,7 @@ Work started on 24 November 2021.
 
 1. Cannot slow down auto-detect. Synth responds in ~56 milliseconds, but by then the software has already reported no synth found.
 1. Only works on channel 1.
-1. Program import often just does nothing. If this is due to duplication a log message would help and explain.
+1. Program import often just does nothing. If this is due to duplication, a log message would help and explain.
 
 ## Limitations
 
