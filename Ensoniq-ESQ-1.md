@@ -125,7 +125,7 @@ def isEditBufferDump(message):
     return (len(message) > 4
         and message[0] == 0xf0  # Sysex
         and message[1] == 0x0f  # Ensoniq
-        and message[2] == 0x02  # ESQ-1
+##        and message[2] == 0x02  # ESQ-1
         and message[4] == 0x01  # Single Program Dump
         )
 
@@ -152,7 +152,7 @@ def isPartOfBankDump(message):
     return (len(message) > 4
         and message[0] == 0xf0  # Sysex
         and message[1] == 0x0f  # Ensoniq
-        and message[2] == 0x02  # ESQ-1
+##        and message[2] == 0x02  # ESQ-1
         and message[4] == 0x02  # All Program Dump
         )
 
