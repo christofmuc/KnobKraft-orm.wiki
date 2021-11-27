@@ -30,7 +30,7 @@ Work started on 24 November 2021.
 ## Limitations
 
 * ESQ-1: writing to a specific memory location is not permitted.
-* ESQ-1: writing to or reading from cartridge banks is not permitted.
+* ESQ-1: writing to or dumping cartridge banks is not permitted.
 
 ## References
 
