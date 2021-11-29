@@ -13,11 +13,12 @@ Work started on 24 November 2021.
 
 ## Status
 
+* Syncs MIDI channel with ESQ-1
 * Reads/writes programs from/to ESQ-1
 * Reads bank from ESQ-1
 * Imports from computer
 * Displays names extracted from programs
-* Adopts new name if a duplicate program is loaded 
+* Adopts new name whenever a duplicate program is loaded 
 
 ## Not implemented
 
@@ -25,9 +26,7 @@ Work started on 24 November 2021.
 
 ## Issues
 
-1. Cannot slow down auto-detect. Synth responds in ~56 milliseconds, but by then the software has already reported no synth found.
-1. Only works on channel 1.
-1. Program import often just does nothing. If this is due to duplication, a log message would help and explain.
+1. Program import sometimes just does nothing. If this is due to duplication, a log message would help and explain.
 
 ## Limitations
 
@@ -49,11 +48,9 @@ Work started on 24 November 2021.
 <pre><code>
 #
 #   Copyright (c) 2020 Christof Ruch. All rights reserved.
-#   Ensoniq ESQ-1 version 0.85 adaptation by Mark Peters, 2021.
+#   Ensoniq ESQ-1 version 0.87 adaptation by Mark Peters, 2021.
 #   Dual licensed: Distributed under Affero GPL license by default, an MIT license is available for purchase
 #
-#   To do:
-#   enable use of any MIDI channel, not just 00.
 
 import hashlib
 
@@ -62,100 +59,98 @@ def name():
 
 
 def setupHelp():
-    return "The Ensoniq ESQ-1 must be prepared to receive sysex.\n\n" \
-        "1. Press MIDI button - to open MIDI settings.\n" \
-        "2. Press bottom-right soft button - to select MIDI Enable features.\n" \
-        "3. Press Up data-entry button - to enable SX.\n" \
-        "4. Press Internal button - to select a program page.\n\n" \
+    return "The Ensoniq ESQ-1 must be prepared to receive programs via sysex.\n\n" \
+        "  1. Press black MIDI button - to open MIDI settings.\n" \
+        "  2. Press grey bottom-right 'soft' button - to select MIDI Enable features.\n" \
+        "  3. Press white Up data-entry button - to enable SX.\n" \
+        "  4. Press black Internal button - to select a program page.\n\n" \
         "If a program has been received from the Knobkraft ORM and is in the ESQ-1 edit buffer,\n" \
-        "it must be cleared with *EXIT* or saved before another program can be received.\n\n" \
+        "it must be saved or cleared with *EXIT* before another program can be received.\n\n" \
         "This adaptation should work with the ESQ-M and SQ-80 too, but this has not been tested."
 
 
-def generalMessageDelay():
-    return 200
-
-
 def deviceDetectWaitMilliseconds():
-    return 200
+    return 100
 
 
 def createDeviceDetectMessage(channel):
-    # See ESQ-1 Software Version 3 Update p 7 for Device Inquiry Request (note error regarding last byte):
+    # See ESQ-1 Software Version 3 Update p 7 for Device Inquiry Request (beware error regarding last byte).
+    # Note this might not work for an ESQ-1 with operating system version < 3.0.
     # byte 1: f0 System Exclusive status byte
     # byte 2: 7e Non-real-time message
     # byte 3: 7f All channel broadcast code
     # byte 4: 06 General Information message code
     # byte 5: 01 Device Inquiry Message message code
     # byte 6: f7 End of Exclusive
-    # note this might not work for an ESQ-1 with an operating system version prior to 3.0.
     return [0b11110000, 0b01111110, 0b01111111, 0b00000110, 0b00000001, 0b11110111]
 
 
 def needsChannelSpecificDetection():
-    return True
+    return False
 
 
 def channelIfValidDeviceResponse(message):
-    # See ESQ-1 Software Version 3 Update p 7 (note errors regarding last three bytes),
+    # See ESQ-1 Software Version 3 Update p 7 (beware errors regarding last 3 bytes),
     # ESQ-M Musician's Manual p 111 and SQ-80 Musician's Manual p 196 for their Device ID Messages:
-    if (len(message) > 15
+    # The ESQ-1 responds with this message regardless of whether SX is enabled on the MIDI page.
+    if (len(message) > 7
         and message[0] == 0b11110000  # f0 Sysex
         and message[1] == 0b01111110  # 7e Non-real-time message
+                                      # byte 2: 00-0f Base MIDI Channel       
         and message[3] == 0b00000110  # 06 General Information message code
         and message[4] == 0b00000010  # 02 Device ID Message code
         and message[5] == 0b00001111  # 0f ENSONIQ System Exclusive manufacturer's code
         and message[6] == 0b00000010  # 02 ESQ Product Family code (lsb)
-        and message[7] == 0b00000000):  # 00 ESQ Product Family code (msb)
-##        and message[8] == 0b00000001  # 01 ESQ-1 Family Member code (lsb) ESQ-1: 01; ESQ-M: 10; SQ-80: 11.
-##        and message[9] == 0b00000000  # 00 ESQ-1 Family Member code (msb)  
-##        and message[10] == 0b00000000  # 00 Software revision information
-##        and message[11] == 0b00000000  # 00 - unused - 
-##        and message[12] == 0b00000110  # 32 Minor Version number (decimal fraction)
-##        and message[13] == 0b00000110  # 03 Major Version number (integer portion)
-##        and message[14] == 0b11110111  # f7 End of Exclusive
-        return message[2] # 00-0f Base MIDI Channel
+        and message[7] == 0b00000000):# 00 ESQ Product Family code (msb)
+                                      # byte 8: 01 ESQ-1 Family Member code (lsb) ESQ-1: 01; ESQ-M: 10; SQ-80: 11.
+                                      # byte 9: 00 ESQ-1 Family Member code (msb)  
+                                      # byte 10: 00 Software revision information
+                                      # byte 11: 00 - unused - 
+                                      # byte 12: 32 Minor Version number (decimal fraction)
+                                      # byte 13: 03 Major Version number (integer portion)
+                                      # byte 14: f7 End of Exclusive
+        return message[2]
     return -1
 
 
 def createEditBufferRequest(channel):
-    # See ESQ-1 Musician's Manual appendix p A-9 for Current Program Dump Request:
+    # See ESQ-1 Musician's Manual appendix p A-9 for Current Program Dump Request.
     return [0xf0, 0x0f, 0x02, channel, 0x09, 0xf7]
 
 
 def isEditBufferDump(message):
-    # See ESQ-1 Musician's Manual appendix pp A-5 and A-6 for single-program header
+    # See ESQ-1 Musician's Manual appendix pp A-5 and A-6 for single-program header.
     return (len(message) > 4
         and message[0] == 0xf0  # Sysex
         and message[1] == 0x0f  # Ensoniq
-##        and message[2] == 0x02  # ESQ-1
+        and message[2] == 0x02  # ESQ-1
         and message[4] == 0x01  # Single Program Dump
         )
 
 
 def createProgramDumpRequest(channel, program_number):
     # See ESQ-1 Musician's Manual appendix p A-9 for Current Program Dump Request.
-    # To select a specific program we send a program change in the range 0-119 to make that program current.
-    # Note that if the ESQ-1 does not have a program cartridge the available range is 0-39.
+    # To select a specific program, send a program change in the range 0-119 to make that program current.
+    # Note that if the ESQ-1 does not have a program cartridge the program number will be x modulo 40.
     return [0xc0 | channel, program_number] + createEditBufferRequest(channel)
 
 
 def isSingleProgramDump(message):
-    # This is in fact the edit buffer
+    # This is only ever the edit buffer.
     return isEditBufferDump(message)
 
 
 def createBankDumpRequest(channel, bank):
-    # See ESQ-1 Musician's Manual appendix p A-9 for All Program Dump Request:
+    # See ESQ-1 Musician's Manual appendix p A-9 for All Program Dump Request.
     return [0xf0, 0x0f, 0x02, channel, 0x0a, 0xf7]
 
 
 def isPartOfBankDump(message):
-    # See ESQ-1 Musician's Manual appendix pp A-5 and A-6 for all-program header
+    # See ESQ-1 Musician's Manual appendix pp A-5 and A-6 for all-program header.
     return (len(message) > 4
         and message[0] == 0xf0  # Sysex
         and message[1] == 0x0f  # Ensoniq
-##        and message[2] == 0x02  # ESQ-1
+        and message[2] == 0x02  # ESQ-1
         and message[4] == 0x02  # All Program Dump
         )
 
@@ -168,7 +163,8 @@ def isBankDumpFinished(messages):
 
 
 def extractPatchesFromBank(message):
-    # A bank dump consists of 8166 bytes: 5 in the header, 8160 (in 40 programs of 204), 1 in the footer
+    # A bank dump consists of 8166 bytes: 5 in the header, 8160 (in 40 programs of 204), 1 in the footer.
+    # Why is 'patch' mixed up with 'program' here?
     if isPartOfBankDump(message):
         channel = message[2]
         data = message[5:-1]
@@ -180,15 +176,14 @@ def extractPatchesFromBank(message):
             next_patch = data[data_pointer:data_pointer + 204]
             next_program_dump = [0xf0, 0x0f, 0x02, channel, 0x01] + next_patch + [0xf7]
             print("Found patch " + nameFromDump(next_program_dump))
-            result = result + next_program_dump
-            data_pointer = data_pointer + 204
+            result += next_program_dump
+            data_pointer += 204
         return result
-    raise Exception("This code can only read a single message of type 'ALL DATA DUMP'")
 
 
 def numberOfBanks():
-    # The ESQ-1 can be fitted with a program cartridge adding two more banks of 40. Assume this is not fitted.
-    # In any case, only the Internal bank of 40 is available for dumping.
+    # The ESQ-1 may be fitted with a program cartridge adding 2 more banks of 40. Assume it is not fitted.
+    # In any case, only the Internal bank of 40 is available via sysex.
     return 1
 
 
@@ -197,11 +192,11 @@ def numberOfPatchesPerBank():
 
 
 def nameFromDump(message):
-    # The 6 characters of the name are encoded right after the header, two bytes per character.
+    # The 6 characters of the name are encoded immediately after the header, in 2 bytes per character.
     name = ''
     i = 0
-    if len(message) > 17: # 5 bytes of header + 12 bytes for name.
-        while i < 12: # need to deal with little-endian hex order
+    if len(message) > 17: # 5 bytes of sysex header plus 12 bytes for name
+        while i < 12: # need to unravel little-endian hex order
             a = message[i + 5]
             b = message[i + 6]
             c = a + 16 * b
@@ -217,16 +212,11 @@ def convertToEditBuffer(channel, message):
 
 
 def calculateFingerprint(message):
-    # ignore 5 bytes of header, 12 bytes of name, and last (sysex footer) byte
+    # ignore 5 bytes of sysex header, 12 bytes of name, and last byte (sysex footer)
     data = message[17:-1]
-    return hashlib.md5(bytearray(data)).hexdigest()  # Calculate the fingerprint from the cleaned payload data
+    return hashlib.md5(bytearray(data)).hexdigest()  # Calculate the fingerprint from sound values
 
 
 def friendlyBankName(bank_number):
-    if bank_number == 1:
-        return "Cartridge A"
-    if bank_number == 2:
-        return "Cartridge B"
     return "Internal"
-
 </code></pre>
