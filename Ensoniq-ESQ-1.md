@@ -29,7 +29,7 @@ Work started on 24 November 2021.
 
 ## Issues
 
-1. Program import sometimes just does nothing. If this is due to duplication, a log message would help and explain.
+None known at present.
 
 ## Limitations
 
