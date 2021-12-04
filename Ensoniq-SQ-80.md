@@ -1,7 +1,1 @@
-I have written an adaptation for the Ensoniq SQ-80, but it has not been tested on the hardware, and assumes that the synth operates exactly like an Ensoniq ESQ-1 with version 3.50 operating system. The only differences between the two adapatations are:
-
-* Mentions of ESQ-1 have been replaced with mentions of SQ-80.
-* Specified colours of buttons have been removed since they differ between the two synths.
-* References to manual pages have been changed to use the SQ-80 Musician's Manual.
-
-Please refer to the [Ensoniq ESQ 1](https://github.com/christofmuc/KnobKraft-orm/wiki/Ensoniq-ESQ-1) wiki page for more information.
+The development of this adaptation has been folded back into that of the [Ensoniq ESQ-1](https://github.com/christofmuc/KnobKraft-orm.wiki.git). All aspects of the adaptation should work fine with the SQ-80, though some details such as button colours will be different.
