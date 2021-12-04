@@ -1,5 +1,3 @@
-# Ensoniq ESQ-1 Adaptation
-
 ## Contributors
 [Mark Peters](https://github.com/Mostelin)
 
