@@ -10,6 +10,7 @@ This adaptation should also work with the Ensoniq ESQ-M and Ensoniq SQ-80, which
 Work started on 24 November 2021.
 
 0.88 version uploaded 30 November 2021.
+
 0.90 version uploaded 4 December 2021. Includes better name translation.
 
 ## Status
