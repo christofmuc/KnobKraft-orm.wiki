@@ -3,7 +3,7 @@
 
 ## Notes
 
-This adaptation should also work with the Ensoniq ESQ-M and Ensoniq SQ-80, which share sysex codes and program and bank structure with the ESQ-1.
+This adaptation should also work with the Ensoniq ESQ-M and Ensoniq SQ-80, which share sysex messages and program and bank structure with the ESQ-1.
 
 Work started on 24 November 2021.
 
@@ -11,7 +11,7 @@ Work started on 24 November 2021.
 
 0.90 version uploaded 4 December 2021. Includes better name translation.
 
-0.91 version uploaded 7 December 2021. Extends name translation to, e.g., NULL.
+0.91 version uploaded 7 December 2021. Extends name translation to, e.g., NUL.
 
 ## Status
 
@@ -33,7 +33,7 @@ None known at present.
 
 ## Limitations
 
-* ESQ-1: writing to a specific memory location is not permitted.
+* ESQ-1: writing to a specific program location is not permitted.
 * ESQ-1: writing to or dumping cartridge banks is not permitted.
 
 ## References
