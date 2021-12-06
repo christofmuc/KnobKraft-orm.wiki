@@ -11,6 +11,8 @@ Work started on 24 November 2021.
 
 0.90 version uploaded 4 December 2021. Includes better name translation.
 
+0.91 version uploaded 7 December 2021. Extends name translation to, e.g., NULL.
+
 ## Status
 
 * Syncs MIDI channel with ESQ-1
