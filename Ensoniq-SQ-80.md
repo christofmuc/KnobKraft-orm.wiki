@@ -1,1 +1,1 @@
-The development of this adaptation has been folded back into that of the [Ensoniq ESQ-1](https://github.com/christofmuc/KnobKraft-orm/wiki/Ensoniq-ESQ-1). All aspects of the adaptation should work fine with the SQ-80, though some details such as button colours will be different.
+The development of this adaptation has been folded back into that of the [Ensoniq ESQ-1](https://github.com/christofmuc/KnobKraft-orm/wiki/Ensoniq-ESQ-1). All aspects of the adaptation should work fine with the SQ-80, though some details of the help notes, such as button colours, will be different.
