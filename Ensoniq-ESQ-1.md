@@ -15,7 +15,7 @@ Work started on 24 November 2021.
 
 ## Status
 
-* Syncs MIDI channel with ESQ-1
+* Syncs MIDI channel with ESQ-1 (with 3.50 operating system)
 * Reads/writes programs from/to ESQ-1
 * Reads bank from ESQ-1
 * Imports from computer
