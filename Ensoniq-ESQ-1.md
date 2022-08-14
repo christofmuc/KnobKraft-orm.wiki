@@ -2,7 +2,7 @@
 [Mark Peters](https://github.com/Mostelin)
 
 ## Elements of Ensoniq integration
-* A database of 5,675 ESQ-1 and SQ-80 programs for import to the ORM [available here](https://app.box.com/s/ha4v4lbh2wkchfpz4lif8wlv51kxx5u4).
+* A database of 5,675 ESQ-1 and SQ-80 programs for import to the Orm [available here](https://app.box.com/s/ha4v4lbh2wkchfpz4lif8wlv51kxx5u4).
 * An adaptation allowing import of Ensoniq programs. This is now integrated into standard releases of the Orm. Further information below.
 ## ESQ-1 Adaptation
 
@@ -14,17 +14,17 @@ Work started on 24 November 2021.
 
 0.90 version uploaded 4 December 2021. Includes better name translation.
 
-0.91 version uploaded 7 December 2021. Extends name translation to, e.g., NUL.
+0.91 version uploaded 7 December 2021. Extends name translation to, for example, NUL.
 
 ## Status
 
 * Syncs MIDI channel with ESQ-1 (with 3.50 operating system)
 * Reads/writes programs from/to ESQ-1
-* Reads bank from ESQ-1
+* Reads internal bank from ESQ-1
 * Imports from computer
-* Displays names extracted from programs
+* Displays program names
 * Adopts new name whenever a duplicate program is loaded
-* Translates program names nicely
+* Translates program names into ASCII nicely
 
 ## Not implemented
 
