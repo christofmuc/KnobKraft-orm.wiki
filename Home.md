@@ -1,5 +1,9 @@
 Welcome!
 
+The most important information on how to create your own synthesizer adaptation or how to enhance existing ones can be found in the [Adaptation programming guide](https://github.com/christofmuc/KnobKraft-orm/blob/master/adaptions/Adaptation%20Programming%20Guide.md).
+
+In these Wiki pages we collect more information on the individual devices - the KnobKraft Orm adaptation page automatically links back to the Wiki page with the name of the synth.
+
 We want to use the Wiki as a repository for information, links, and other documents related to extending the functionality of the software and most importantly to support more devices.
 
 Concrete questions and issues should go into the issue list, feel free to create an issue ticket with a question or a specific device request.
