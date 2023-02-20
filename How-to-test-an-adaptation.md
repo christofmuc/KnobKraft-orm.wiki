@@ -12,10 +12,11 @@
 ###  name()
 
 
-When the adapation is added to the user adaptation directory and the Orm is (re-)started
-Then the Adaptation name is displayed in the list.
+- When 
+    - the adapation is added to the user adaptation directory 
+    - and the Orm is (re-)started
+- Then the Adaptation name is displayed in the list in the setup tab
 
-The name of the adpatiation should show uWhen the adaptation is  in the setup tab
 
 ### Device Detection
 
@@ -28,11 +29,14 @@ Functions tested:
 
 Steps:
 
-- Given the adapation is activated in the setup tab
-- and the device is connected
-- When the Auto-Detect button is clicked
-- Then the device's usb ports and channel are detected properly
-- and the button with the name of the device is underlined in green
+- Given 
+    - the adapation is activated in the setup tab
+    - and the device is connected
+- When
+    - the Auto-Detect button is clicked
+- Then
+    - the device's usb ports and channel are detected properly
+    - and the button with the name of the device is underlined in green
 
 
 ## Importing Sounds
@@ -44,7 +48,6 @@ Function tested:
 - bankDescriptors()
 - isSingleProgramDump()
 - isPartOfSingleProgramDump()
-- calculateFingerprint()
 - createProgramDumpRequest()
 - nameFromDump()
 
@@ -70,6 +73,18 @@ Steps:
 - When the second bank is selected
 - And a patch in that bank is selected
 - Then that patch is also selected in the device
+
+## calculateFingerprint()
+
+Steps: 
+
+- Given:
+    - one bank in the device is not imported into KnobKraft
+- When
+    - one sound in that bank is copied to another location in the same bank, but with a different name
+    - and the bank is imported into KnobKraft (by clicking on the bank name in the tree)
+- Then
+    - the duplicate patch is not added to the library (only the name of the first patch is added, not the second/duplicate)
 
 
 ## setupHelp()
