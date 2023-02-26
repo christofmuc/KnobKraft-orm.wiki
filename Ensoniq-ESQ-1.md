@@ -20,7 +20,7 @@ Work started on 24 November 2021.
 
 * Syncs MIDI channel with ESQ-1 (with 3.50 operating system)
 * Reads/writes programs from/to ESQ-1
-* Reads internal bank from ESQ-1
+* Reads Internal bank from ESQ-1
 * Imports from computer
 * Displays program names
 * Adopts new name whenever a duplicate program is loaded
@@ -36,8 +36,8 @@ None known at present.
 
 ## Limitations
 
-* ESQ-1: writing to a specific program location is not permitted.
-* ESQ-1: writing to or dumping cartridge banks is not permitted.
+* ESQ-1: writing to a specific program location is not permitted. The only write location is the edit buffer.
+* ESQ-1: writing to or dumping cartridge banks is not permitted. The only tranferable bank is the Internal bank.
 
 ## References
 
