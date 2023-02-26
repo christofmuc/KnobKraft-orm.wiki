@@ -1,7 +1,7 @@
 ## Contributors
 [Mark Peters](https://github.com/Mostelin)
 
-## Elements of Ensoniq integration
+## Elements of Ensoniq-Orm integration
 * A database of 5,675 ESQ-1 and SQ-80 programs for immediate import to the Orm [available here](https://app.box.com/s/ha4v4lbh2wkchfpz4lif8wlv51kxx5u4).
 * An adaptation allowing import of Ensoniq programs. This is now integrated into standard releases of the Orm. Further information below.
 ## ESQ-1 Adaptation
@@ -36,8 +36,8 @@ None known at present.
 
 ## Limitations
 
-* ESQ-1: writing to a specific program location is not permitted. The only write location is the edit buffer.
-* ESQ-1: writing to or dumping cartridge banks is not permitted. The only tranferable bank is the Internal bank.
+* ESQ-1: writing to a specific program location is not permitted. The only writable program location is the edit buffer.
+* ESQ-1: writing to or dumping cartridge banks is not permitted. The only transferable bank (in or out) is the Internal bank.
 
 ## References
 
