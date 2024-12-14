@@ -2,8 +2,8 @@
 [Mark Peters](https://github.com/Mostelin)
 
 ## Elements of Ensoniq-Orm integration
-* A database of 5,675 ESQ-1 and SQ-80 programs for immediate import to the Orm [available here](https://app.box.com/s/ha4v4lbh2wkchfpz4lif8wlv51kxx5u4).
-* An adaptation allowing import of Ensoniq programs. This is now integrated into standard releases of the Orm. Further information below.
+* A database of 5,675 ESQ-1 and SQ-80 programs for immediate import to Orm [available here](https://app.box.com/s/ha4v4lbh2wkchfpz4lif8wlv51kxx5u4).
+* An adaptation allowing import of Ensoniq programs. This is now integrated into standard releases of Orm. Further information below.
 ## ESQ-1 Adaptation
 
 This adaptation should also work with the Ensoniq ESQ-M and Ensoniq SQ-80, which share sysex messages and program and bank structure with the ESQ-1.
